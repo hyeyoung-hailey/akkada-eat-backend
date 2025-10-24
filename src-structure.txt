@@ -1,0 +1,295 @@
+/Users/abcd/Documents/study/akkda-eat/src
+├── main
+│   ├── java
+│   │   └── com
+│   │       └── akkapdaeat
+│   │           ├── AkkdaEatApplication.java
+│   │           ├── businesspartner
+│   │           │   ├── api
+│   │           │   │   ├── BusinessPartnerController.java
+│   │           │   │   └── dto
+│   │           │   │       ├── AddStoreRequest.java
+│   │           │   │       ├── BusinessPartnerResponse.java
+│   │           │   │       └── RegisterBusinessPartnerRequest.java
+│   │           │   ├── application
+│   │           │   │   ├── BusinessPartnerService.java
+│   │           │   │   └── command
+│   │           │   │       ├── AddStoreCommand.java
+│   │           │   │       └── RegisterBusinessPartnerCommand.java
+│   │           │   ├── domain
+│   │           │   │   ├── model
+│   │           │   │   │   ├── BankAccount.java
+│   │           │   │   │   ├── BusinessPartner.java
+│   │           │   │   │   ├── BusinessPartnerId.java
+│   │           │   │   │   ├── ContactInfo.java
+│   │           │   │   │   ├── OperatingHours.java
+│   │           │   │   │   ├── PartnerInfo.java
+│   │           │   │   │   ├── PickupInfo.java
+│   │           │   │   │   ├── Store.java
+│   │           │   │   │   ├── StoreAddress.java
+│   │           │   │   │   ├── StoreId.java
+│   │           │   │   │   └── StoreInfo.java
+│   │           │   │   └── repository
+│   │           │   │       └── BusinessPartnerRepository.java
+│   │           │   └── infrastructure
+│   │           │       ├── BusinessPartnerJpaRepository.java
+│   │           │       ├── JpaBusinessPartnerRepository.java
+│   │           │       └── persistence
+│   │           │           ├── BusinessPartnerEntity.java
+│   │           │           ├── StoreEntity.java
+│   │           │           └── StoreOperatingHoursEntity.java
+│   │           ├── catalog
+│   │           │   ├── api
+│   │           │   │   ├── CatalogController.java
+│   │           │   │   └── dto
+│   │           │   │       ├── CreateFoodBagRequest.java
+│   │           │   │       └── FoodBagResponse.java
+│   │           │   ├── application
+│   │           │   │   ├── CatalogService.java
+│   │           │   │   └── command
+│   │           │   │       ├── CreateComposedFoodBagCommand.java
+│   │           │   │       └── CreateSurpriseFoodBagCommand.java
+│   │           │   └── domain
+│   │           │       ├── model
+│   │           │       │   ├── AvailabilityWindow.java
+│   │           │       │   ├── FoodBag.java
+│   │           │       │   ├── FoodBagId.java
+│   │           │       │   ├── InventoryInfo.java
+│   │           │       │   ├── PackageInfo.java
+│   │           │       │   ├── PricingInfo.java
+│   │           │       │   ├── Product.java
+│   │           │       │   ├── ProductComposition.java
+│   │           │       │   └── ProductId.java
+│   │           │       └── repository
+│   │           │           ├── FoodBagRepository.java
+│   │           │           └── ProductRepository.java
+│   │           ├── customer
+│   │           │   ├── api
+│   │           │   │   ├── CustomerController.java
+│   │           │   │   └── dto
+│   │           │   │       ├── AddAddressRequest.java
+│   │           │   │       ├── CustomerResponse.java
+│   │           │   │       └── RegisterCustomerRequest.java
+│   │           │   ├── application
+│   │           │   │   ├── CustomerService.java
+│   │           │   │   └── command
+│   │           │   │       ├── AddCustomerAddressCommand.java
+│   │           │   │       └── RegisterCustomerCommand.java
+│   │           │   ├── domain
+│   │           │   │   ├── model
+│   │           │   │   │   ├── AddressId.java
+│   │           │   │   │   ├── Customer.java
+│   │           │   │   │   ├── CustomerAddress.java
+│   │           │   │   │   ├── CustomerContactInfo.java
+│   │           │   │   │   ├── CustomerId.java
+│   │           │   │   │   ├── CustomerInfo.java
+│   │           │   │   │   ├── CustomerPreferences.java
+│   │           │   │   │   └── CustomerTier.java
+│   │           │   │   └── repository
+│   │           │   │       └── CustomerRepository.java
+│   │           │   └── infrastructure
+│   │           │       ├── mapper
+│   │           │       │   └── CustomerEntityMapper.java
+│   │           │       ├── persistence
+│   │           │       │   ├── CustomerAddressEntity.java
+│   │           │       │   └── CustomerEntity.java
+│   │           │       └── repository
+│   │           │           ├── CustomerJpaRepository.java
+│   │           │           └── CustomerRepositoryImpl.java
+│   │           ├── notification
+│   │           │   ├── api
+│   │           │   │   ├── NotificationController.java
+│   │           │   │   └── dto
+│   │           │   │       ├── NotificationResponse.java
+│   │           │   │       └── SendNotificationRequest.java
+│   │           │   ├── application
+│   │           │   │   ├── NotificationService.java
+│   │           │   │   └── command
+│   │           │   │       └── SendNotificationCommand.java
+│   │           │   └── domain
+│   │           │       └── model
+│   │           │           ├── NotificationId.java
+│   │           │           └── NotificationMessage.java
+│   │           ├── order
+│   │           │   ├── api
+│   │           │   │   ├── OrderController.java
+│   │           │   │   └── dto
+│   │           │   │       ├── CreateOrderRequest.java
+│   │           │   │       └── OrderResponse.java
+│   │           │   ├── application
+│   │           │   │   ├── OrderService.java
+│   │           │   │   └── command
+│   │           │   │       └── CreateOrderCommand.java
+│   │           │   ├── domain
+│   │           │   │   └── model
+│   │           │   │       ├── Order.java
+│   │           │   │       ├── OrderId.java
+│   │           │   │       ├── OrderInfo.java
+│   │           │   │       ├── OrderItem.java
+│   │           │   │       ├── OrderItemId.java
+│   │           │   │       └── QRCodeInfo.java
+│   │           │   └── infrastructure
+│   │           │       └── persistence
+│   │           │           ├── OrderEntity.java
+│   │           │           └── OrderItemEntity.java
+│   │           ├── payment
+│   │           │   ├── api
+│   │           │   │   ├── PaymentController.java
+│   │           │   │   └── dto
+│   │           │   │       ├── PaymentResponse.java
+│   │           │   │       └── ProcessPaymentRequest.java
+│   │           │   ├── application
+│   │           │   │   ├── PaymentService.java
+│   │           │   │   └── command
+│   │           │   │       └── ProcessPaymentCommand.java
+│   │           │   └── domain
+│   │           │       └── model
+│   │           │           ├── Payment.java
+│   │           │           └── PaymentId.java
+│   │           ├── promotion
+│   │           │   ├── api
+│   │           │   │   ├── PromotionController.java
+│   │           │   │   └── dto
+│   │           │   │       ├── CouponResponse.java
+│   │           │   │       └── ValidateCouponRequest.java
+│   │           │   ├── application
+│   │           │   │   └── PromotionService.java
+│   │           │   └── domain
+│   │           │       └── model
+│   │           │           ├── Coupon.java
+│   │           │           └── CouponId.java
+│   │           ├── shared
+│   │           │   ├── application
+│   │           │   │   └── EventPublisher.java
+│   │           │   ├── domain
+│   │           │   │   ├── AggregateRoot.java
+│   │           │   │   ├── DomainEvent.java
+│   │           │   │   ├── Entity.java
+│   │           │   │   └── ValueObject.java
+│   │           │   ├── events
+│   │           │   │   ├── CompositeEventPublisher.java
+│   │           │   │   ├── KafkaEventPublisher.java
+│   │           │   │   └── SpringApplicationEventPublisher.java
+│   │           │   └── infrastructure
+│   │           │       ├── config
+│   │           │       │   ├── DatabaseConfig.java
+│   │           │       │   ├── KafkaConfig.java
+│   │           │       │   ├── LoggingConfig.java
+│   │           │       │   ├── RedisConfig.java
+│   │           │       │   └── WebConfig.java
+│   │           │       ├── events
+│   │           │       │   └── DomainEventHandler.java
+│   │           │       ├── exception
+│   │           │       │   ├── BusinessException.java
+│   │           │       │   ├── ErrorCode.java
+│   │           │       │   ├── ErrorResponse.java
+│   │           │       │   └── GlobalExceptionHandler.java
+│   │           │       ├── logging
+│   │           │       │   ├── LoggingAspect.java
+│   │           │       │   ├── LoggingFilter.java
+│   │           │       │   └── TraceContext.java
+│   │           │       ├── persistence
+│   │           │       │   ├── BaseAggregateRoot.java
+│   │           │       │   └── BaseEntity.java
+│   │           │       └── security
+│   │           │           ├── AuthorizationService.java
+│   │           │           ├── CorsConfiguration.java
+│   │           │           ├── EnhancedOAuth2AuthenticationSuccessHandler.java
+│   │           │           ├── JwtAuthenticationEntryPoint.java
+│   │           │           ├── JwtAuthenticationFilter.java
+│   │           │           ├── JwtTokenProvider.java
+│   │           │           ├── JwtUtil.java
+│   │           │           ├── KakaoOAuth2UserService.java
+│   │           │           ├── OAuth2AuthenticationSuccessHandler.java
+│   │           │           ├── OAuth2UserInfo.java
+│   │           │           ├── OAuth2UserInfoFactory.java
+│   │           │           ├── RateLimitingConfiguration.java
+│   │           │           ├── RateLimitingFilter.java
+│   │           │           ├── RoleBasedAuthorization.java
+│   │           │           ├── SecurityConfig.java
+│   │           │           └── UserPrincipal.java
+│   │           └── user
+│   │               ├── api
+│   │               │   ├── UserController.java
+│   │               │   └── dto
+│   │               │       ├── CreateUserRequest.java
+│   │               │       ├── UpdateUserRequest.java
+│   │               │       └── UserResponse.java
+│   │               ├── application
+│   │               │   ├── UserService.java
+│   │               │   └── command
+│   │               │       ├── CreateUserCommand.java
+│   │               │       └── UpdateUserCommand.java
+│   │               ├── domain
+│   │               │   ├── event
+│   │               │   │   ├── UserCreatedEvent.java
+│   │               │   │   ├── UserDeletedEvent.java
+│   │               │   │   ├── UserLoginEvent.java
+│   │               │   │   ├── UserProfileUpdatedEvent.java
+│   │               │   │   └── UserStatusChangedEvent.java
+│   │               │   ├── model
+│   │               │   │   ├── Email.java
+│   │               │   │   ├── User.java
+│   │               │   │   ├── UserId.java
+│   │               │   │   └── UserName.java
+│   │               │   └── repository
+│   │               │       ├── UserRepository.java
+│   │               │       └── UserSearchCriteria.java
+│   │               └── infrastructure
+│   │                   ├── JpaUserRepository.java
+│   │                   ├── KafkaUserProducer.java
+│   │                   ├── UserJpaEntity.java
+│   │                   ├── UserJpaRepository.java
+│   │                   └── UserMapper.java
+│   └── resources
+│       ├── application-database.yml
+│       ├── application-security.yml
+│       ├── application.yml
+│       ├── db
+│       │   └── migration
+│       │       ├── V1__Create_initial_schema.sql
+│       │       └── V2__Create_indexes_and_constraints.sql
+│       ├── static
+│       └── templates
+└── test
+    ├── java
+    │   └── com
+    │       └── akkapdaeat
+    │           ├── AkkdaEatApplicationTests.java
+    │           ├── businesspartner
+    │           │   └── infrastructure
+    │           │       └── BusinessPartnerRepositoryTest.java
+    │           ├── customer
+    │           │   ├── api
+    │           │   │   └── CustomerControllerIntegrationTest.java
+    │           │   ├── application
+    │           │   │   └── CustomerServiceTest.java
+    │           │   └── infrastructure
+    │           │       └── CustomerRepositoryTest.java
+    │           ├── integration
+    │           │   ├── BusinessPartnerWorkflowIntegrationTest.java
+    │           │   └── OrderWorkflowIntegrationTest.java
+    │           ├── order
+    │           │   ├── domain
+    │           │   │   └── model
+    │           │   │       └── OrderTest.java
+    │           │   └── infrastructure
+    │           │       └── OrderRepositoryTest.java
+    │           ├── promotion
+    │           │   └── domain
+    │           │       └── model
+    │           │           └── CouponTest.java
+    │           ├── shared
+    │           │   └── infrastructure
+    │           │       └── security
+    │           │           ├── JwtTokenProviderTest.java
+    │           │           └── SecurityIntegrationTest.java
+    │           └── support
+    │               ├── TestConfiguration.java
+    │               ├── TestDataFactory.java
+    │               ├── TestEventPublisher.java
+    │               └── TestExternalApiClient.java
+    └── resources
+        └── application-test.yml
+
+113 directories, 180 files

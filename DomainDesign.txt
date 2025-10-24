@@ -1,0 +1,337 @@
+📋 Too Good To Go MVP - Domain 설계 총정리
+
+🏗️ 전체 Context 구조
+8개 Bounded Context
+1. Business Partner Context (사업자 관리)
+2. Customer Context (고객 관리)
+3. Catalog Context (음식 재고 관리)
+4. Order Context (주문 처리)
+5. Payment Context (결제/환불)
+6. Promotion Context (쿠폰/프로모션)
+7. Notification Context (알림 발송)
+8. [Senior Partner Context] (Phase 2)
+9. [Delivery Context] (Phase 2)
+
+1️⃣ Business Partner Context
+Aggregate
+
+BusinessPartner (Aggregate Root)
+
+Entity
+javaBusinessPartner (Aggregate Root)
+├── BusinessPartnerId
+├── PartnerInfo (사업자 정보)
+├── BusinessRegistration (사업자 등록)
+├── ContactInfo (연락처)
+├── BankAccount (정산 계좌)
+├── OperatingPolicy (운영 정책)
+└── List<Store> (매장들)
+
+Store (Entity)
+├── StoreId
+├── StoreInfo (매장 정보)
+├── StoreAddress (매장 주소)
+├── OperatingHours (운영 시간)
+├── StoreStatus (매장 상태)
+└── PickupInfo (픽업 정보)
+핵심 Value Objects
+
+PartnerInfo (사업자명, 사업자번호, 업종)
+StoreAddress (주소, 좌표, 접근 정보)
+OperatingHours (요일별 운영시간)
+BankAccount (정산용 계좌)
+
+주요 비즈니스 규칙
+
+편의점/카페/레스토랑 업종별 관리
+1:N 매장 관리
+파격 정산 정책 (PG 수수료만, 월 정산)
+
+
+2️⃣ Customer Context
+Aggregate
+
+Customer (Aggregate Root)
+
+Entity
+javaCustomer (Aggregate Root)
+├── CustomerId
+├── CustomerInfo (고객 정보)
+├── ContactInfo (연락처)
+├── CustomerPreferences (선호도)
+├── CustomerTier (등급)
+├── LoginInfo (로그인 정보)
+└── List<CustomerAddress> (주소들)
+
+CustomerAddress (Entity)
+├── AddressId
+├── AddressInfo (주소 정보)
+├── AddressType (집, 회사 등)
+└── IsDefault (기본 주소 여부)
+핵심 Value Objects
+
+CustomerInfo (이름, 생년월일, 성별)
+ContactInfo (전화번호, 카카오 정보)
+CustomerTier (신규, 일반, VIP)
+LoginInfo (카카오 소셜 로그인)
+
+주요 비즈니스 규칙
+
+카카오 소셜 로그인 + SMS 인증
+모바일웹 PWA 중심
+등급별 혜택 차등화
+
+
+3️⃣ Catalog Context
+Aggregate
+
+FoodBag (Aggregate Root)
+Product (개별 상품 관리용)
+
+Entity
+javaFoodBag (Aggregate Root)
+├── FoodBagId
+├── FoodBagType (COMPOSED, SURPRISE)
+├── PackageInfo (패키지 정보)
+├── PricingInfo (가격 정보)
+├── InventoryInfo (재고 정보)
+├── AvailabilityWindow (판매 시간)
+├── List<ProductComposition> (구성형 전용)
+└── SurprisePackageInfo (서프라이즈형 전용)
+
+Product (Aggregate Root)
+├── ProductId
+├── ProductInfo (상품 정보)
+├── StandardPrice (정가)
+├── PartnerId, StoreId
+└── IsActive (활성화 상태)
+핵심 Value Objects
+
+PricingInfo (원가, 할인가, 할인율)
+InventoryInfo (재고 수량, 예약 수량)
+AvailabilityWindow (판매 시작/종료 시간)
+ProductComposition (구성 상품 + 수량)
+
+주요 비즈니스 규칙
+
+두 가지 등록 방식: 정확한 구성 vs 서프라이즈
+실시간 재고 관리 (Redis 기반)
+시간 기반 자동 할인 (마감 임박 시)
+예약 시스템 (3분 TTL)
+
+
+4️⃣ Order Context
+Aggregate
+
+Order (Aggregate Root)
+
+Entity
+javaOrder (Aggregate Root)
+├── OrderId
+├── OrderInfo (주문 기본 정보)
+├── List<OrderItem> (주문 항목들)
+├── OrderPricing (가격 정보)
+├── AppliedDiscounts (적용된 할인)
+├── PaymentInfo (결제 정보)
+├── FulfillmentInfo (픽업 정보)
+├── QRCodeInfo (QR코드)
+├── CancellationInfo (취소 정보)
+├── RefundInfo (환불 정보)
+├── OrderStatus (주문 상태)
+└── List<OrderStatusHistory> (상태 이력)
+
+OrderItem (Entity)
+├── OrderItemId
+├── FoodBagSnapshot (음식 정보 스냅샷)
+├── Quantity (수량)
+└── TotalPrice (총 가격)
+핵심 Value Objects
+
+OrderInfo (주문번호, 주문시간, 총금액)
+OrderPricing (원가, 할인, 최종금액)
+FulfillmentInfo (픽업 정보)
+QRCodeInfo (QR코드 데이터, 이미지 URL)
+CancellationInfo (취소자, 취소사유, 취소시간)
+
+주요 비즈니스 규칙
+
+픽업 중심 (Phase 1에서는 배송 제외)
+QR코드 픽업 시스템
+취소 정책: 5분 이내 즉시 취소 가능
+상태 추적: 생성 → 결제 → 픽업 준비 → 픽업 완료
+
+
+5️⃣ Payment Context
+Aggregate
+
+Payment (Aggregate Root)
+Settlement (정산 관리)
+
+Entity
+javaPayment (Aggregate Root)
+├── PaymentId
+├── PaymentInfo (결제 기본 정보)
+├── PaymentMethodInfo (결제 수단)
+├── PaymentAmount (결제 금액)
+├── PaymentStatus (결제 상태)
+├── PGTransactionInfo (PG 연동 정보)
+├── RefundInfo (환불 정보)
+├── List<RefundTransaction> (환불 거래 이력)
+└── List<PaymentEvent> (결제 이벤트)
+
+Settlement (Aggregate Root)
+├── SettlementId
+├── SettlementPeriod (정산 기간)
+├── List<PartnerSettlement> (사업자별 정산)
+└── SettlementStatus (정산 상태)
+
+PartnerSettlement (Entity)
+├── PartnerId
+├── SettlementAmount (정산 금액)
+├── BankAccount (정산 계좌)
+└── SettlementStatus (정산 상태)
+핵심 Value Objects
+
+PaymentAmount (총액, PG수수료, 사업자수령액)
+PaymentMethodInfo (카카오페이, 신용카드, 토스페이)
+PGTransactionInfo (PG사 거래 정보)
+SettlementAmount (매출, 수수료, 정산액)
+
+주요 비즈니스 규칙
+
+다양한 결제 수단 (카카오페이, 신용카드, 토스페이)
+파격 수수료 정책 (PG 수수료만 떼고 나머지는 사업자)
+월 정산 (5만원 미만은 다음달 이월)
+자동 환불 시스템
+
+
+6️⃣ Promotion Context
+Aggregate
+
+Promotion (Aggregate Root)
+Coupon (Aggregate Root)
+
+Entity
+javaPromotion (Aggregate Root)
+├── PromotionId
+├── PromotionType (WELCOME, SECOND_ORDER, LUCKY_DRAW)
+├── PromotionInfo (이름, 설명)
+├── DiscountRule (할인 규칙)
+├── ValidityPeriod (유효 기간)
+└── PromotionStatus (활성화 상태)
+
+Coupon (Aggregate Root)
+├── CouponId
+├── CouponCode (쿠폰 코드)
+├── PromotionId (연결된 프로모션)
+├── CustomerId (소유 고객)
+├── DiscountRule (할인 규칙)
+├── CouponStatus (사용 가능/사용됨/만료)
+├── IssuedAt, ExpiresAt, UsedAt
+└── UsedOrderId (사용된 주문)
+핵심 Value Objects
+
+DiscountRule (할인 타입, 할인값, 최대할인금액)
+ValidityPeriod (유효 시작일, 종료일)
+
+주요 비즈니스 규칙
+
+3가지 핵심 쿠폰: WELCOME50, SECOND30, 럭키드로우
+자동 발급: 회원가입 시, 첫 주문 완료 시
+럭키 드로우: 10% 확률, 10%/20%/무료 할인
+
+
+7️⃣ Notification Context
+Aggregate
+
+NotificationMessage (Aggregate Root)
+NotificationTemplate (Aggregate Root)
+
+Entity
+javaNotificationMessage (Aggregate Root)
+├── NotificationId
+├── MessageInfo (메시지 정보)
+├── Recipient (수신자 정보)
+├── NotificationChannel (발송 채널)
+├── MessageContent (메시지 내용)
+├── SendingStatus (발송 상태)
+├── DeliveryResult (전송 결과)
+├── RetryInfo (재시도 정보)
+└── Timestamps (시간 정보)
+
+NotificationTemplate (Aggregate Root)
+├── TemplateId
+├── TemplateInfo (템플릿 정보)
+├── TemplateContent (템플릿 내용)
+├── ChannelSettings (채널별 설정)
+└── TemplateStatus (활성화 상태)
+핵심 Value Objects
+
+MessageInfo (메시지 타입, 카테고리, 우선순위)
+Recipient (수신자 정보 + 알림 선호도)
+MessageContent (제목, 본문, 버튼, 이미지)
+DeliveryResult (전송 성공/실패, 외부 메시지 ID)
+
+주요 비즈니스 규칙
+
+카카오톡 알림톡 우선 (SMS 백업)
+앱 푸시 확장 준비 (Phase 2)
+자동 재시도 (최대 3회)
+사용자 알림 선호도 존중
+
+
+🔗 Context 간 관계
+이벤트 기반 통신
+Order → Payment: 주문 생성 시 결제 요청
+Payment → Order: 결제 완료 시 주문 확정
+Order → Catalog: 주문 시 재고 차감, 취소 시 재고 복구
+Order → Notification: 주문 상태 변경 시 알림 발송
+Customer → Promotion: 회원가입, 주문 완료 시 쿠폰 발급
+참조 관계 (ID만 보유)
+Order → Customer (CustomerId)
+Order → BusinessPartner (PartnerId)
+Order → FoodBag (FoodBagId - 스냅샷으로 보관)
+Payment → Order (OrderId)
+Coupon → Customer (CustomerId)
+NotificationMessage → 모든 Context (상황에 따라)
+
+📊 핵심 비즈니스 규칙 요약
+1. 파격 수수료 정책
+
+PG 수수료(2.3~3.5%)만 플랫폼에서 차감
+나머지는 모두 사업자 수령
+월 1회 정산 (5만원 미만 이월)
+
+2. 음식 등록 방식
+
+구성형: 정확한 상품 조합 (카페, 베이커리)
+서프라이즈형: 유연한 구성 (일반 음식점)
+
+3. 취소/환불 정책
+
+즉시 취소: 결제 후 5분 이내 (수수료 없음)
+사업자 취소: 재고 부족 등 (보상 쿠폰 제공)
+픽업 만료: 픽업 시간 + 30분 후 (환불 없음)
+
+4. 쿠폰 전략
+
+WELCOME50: 첫 주문 50% 할인 (최대 3,000원)
+SECOND30: 재방문 30% 할인 (최대 2,000원)
+럭키 드로우: 10% 확률로 추가 할인
+
+5. 알림 시스템
+
+카카오톡 알림톡 중심
+주문/결제/픽업 상태별 자동 알림
+쿠폰 발급/만료 알림
+
+
+✅ MVP Domain 설계 완료
+총 7개 Context, 15개 Aggregate Root
+
+픽업 중심 MVP로 핵심 기능 구현
+시니어 배송은 Phase 2로 연기
+확장 가능한 구조로 설계
+실제 Too Good To Go 비즈니스 모델 반영
+
+다음 단계: API 설계 또는 기술 아키텍처 설계

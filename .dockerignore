@@ -1,0 +1,38 @@
+# Docker 관련 파일들
+.dockerignore
+Dockerfile
+docker-compose.yml
+
+# IDE 관련 파일들
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS 관련 파일들
+.DS_Store
+Thumbs.db
+
+# 로그 파일들
+*.log
+logs/
+
+# 빌드 결과물
+build/
+target/
+out/
+
+# 임시 파일들
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# 환경 변수 파일
+.env
+.env.local
+.env.development
+.env.test
+.env.production
