@@ -20,11 +20,12 @@ public class CacheConfig {
     @Bean
     public CacheManager cacheManager() {
         CaffeineCacheManager cacheManager = new CaffeineCacheManager();
-        cacheManager.setCaffeine(Caffeine.newBuilder()
+        Caffeine<Object, Object> caffeine = Caffeine.newBuilder()
                 .maximumSize(1000)
                 .expireAfterWrite(Duration.ofMinutes(10))
                 .expireAfterAccess(Duration.ofMinutes(5))
-                .recordStats());
+                .recordStats();
+        cacheManager.setCaffeine(caffeine);
         return cacheManager;
     }
 }

@@ -81,13 +81,31 @@ Too Good To Go를 벤치마킹한 음식 낭비 방지 플랫폼의 백엔드 AP
    cd akkda-eat
    ```
 
-2. **애플리케이션 실행**
+2. **Docker로 데이터베이스 실행**
+
+   ```bash
+   docker-compose up -d
+   ```
+
+3. **데이터베이스 시드 (Prisma 스타일)**
+
+   ```bash
+   ./gradlew seed
+   ```
+
+   또는 프로파일로 실행:
+
+   ```bash
+   ./gradlew bootRun --args='--spring.profiles.active=seed'
+   ```
+
+4. **애플리케이션 실행**
 
    ```bash
    ./gradlew bootRun
    ```
 
-3. **H2 데이터베이스 콘솔 접속**
+5. **H2 데이터베이스 콘솔 접속** (H2 사용 시)
    - URL: http://localhost:8080/h2-console
    - JDBC URL: `jdbc:h2:mem:testdb`
    - Username: `sa`

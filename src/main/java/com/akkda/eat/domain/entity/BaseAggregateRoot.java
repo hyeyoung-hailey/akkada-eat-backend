@@ -2,6 +2,7 @@ package com.akkda.eat.domain.entity;
 
 import com.akkda.eat.domain.event.DomainEvent;
 import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.Transient;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import java.util.List;
 @Getter
 public abstract class BaseAggregateRoot extends BaseEntity {
     
+    @Transient
     private final List<DomainEvent> domainEvents = new ArrayList<>();
     
     protected void addDomainEvent(DomainEvent event) {

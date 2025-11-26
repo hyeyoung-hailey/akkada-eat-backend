@@ -1,0 +1,5 @@
+// Local Gradle initialization script
+// This file prevents IDE errors about missing init scripts
+
+// Empty init script - IDE-specific init scripts are optional
+

@@ -57,6 +57,7 @@ public class Order extends BaseAggregateRoot {
     private LocalDateTime expectedPickupTime;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
     private OrderStatus orderStatus;
 
     private String cancellationReason;

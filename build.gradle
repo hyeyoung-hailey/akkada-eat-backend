@@ -15,10 +15,10 @@ java {
 def querydslDir = "$buildDir/generated/querydsl"
 
 sourceSets {
-    main.java.srcDirs += [ querydslDir ]
+    main.java.srcDirs += querydslDir
 }
 
-tasks.withType(JavaCompile) {
+tasks.withType(JavaCompile).configureEach {
     options.annotationProcessorGeneratedSourcesDirectory = file(querydslDir)
 }
 
@@ -82,4 +82,13 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+// Prisma 스타일의 seed task
+task seed(type: JavaExec) {
+    group = 'application'
+    description = 'Run database seed (Prisma style)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.akkda.eat.AkkdaEatApplication'
+    args = ['--spring.profiles.active=seed']
 }

@@ -37,10 +37,13 @@ public interface FoodPackageRepository extends JpaRepository<FoodPackage, FoodPa
            "fp.foodPackageInfo.pickupStartTime <= :now AND fp.foodPackageInfo.pickupEndTime >= :now")
     List<FoodPackage> findAvailableForPickupByStore(@Param("storeId") String storeId, @Param("now") LocalDateTime now);
 
-    @Query("SELECT fp FROM FoodPackage fp WHERE fp.status = 'AVAILABLE' AND " +
-           "6371 * acos(cos(radians(:latitude)) * cos(radians(fp.store.latitude)) * " +
-           "cos(radians(fp.store.longitude) - radians(:longitude)) + " +
-           "sin(radians(:latitude)) * sin(radians(fp.store.latitude))) <= :radius")
+    @Query(value = "SELECT fp.* FROM food_packages fp " +
+           "JOIN stores s ON fp.store_id = s.store_id " +
+           "WHERE fp.status = 'AVAILABLE' AND " +
+           "6371 * acos(cos(radians(:latitude)) * cos(radians(s.latitude)) * " +
+           "cos(radians(s.longitude) - radians(:longitude)) + " +
+           "sin(radians(:latitude)) * sin(radians(s.latitude))) <= :radius", 
+           nativeQuery = true)
     List<FoodPackage> findNearbyAvailablePackages(@Param("latitude") BigDecimal latitude, 
                                                   @Param("longitude") BigDecimal longitude, 
                                                   @Param("radius") double radius);
@@ -65,10 +68,13 @@ public interface FoodPackageRepository extends JpaRepository<FoodPackage, FoodPa
     @Query("SELECT fp FROM FoodPackage fp WHERE fp.status = 'AVAILABLE' AND fp.foodPackageInfo.discountPrice <= :maxPrice")
     Page<FoodPackage> findAvailableByMaxPrice(@Param("maxPrice") BigDecimal maxPrice, Pageable pageable);
 
-    @Query("SELECT fp FROM FoodPackage fp WHERE fp.status = 'AVAILABLE' AND fp.category = :category AND " +
-           "6371 * acos(cos(radians(:latitude)) * cos(radians(fp.store.latitude)) * " +
-           "cos(radians(fp.store.longitude) - radians(:longitude)) + " +
-           "sin(radians(:latitude)) * sin(radians(fp.store.latitude))) <= :radius")
+    @Query(value = "SELECT fp.* FROM food_packages fp " +
+           "JOIN stores s ON fp.store_id = s.store_id " +
+           "WHERE fp.status = 'AVAILABLE' AND fp.category = :category AND " +
+           "6371 * acos(cos(radians(:latitude)) * cos(radians(s.latitude)) * " +
+           "cos(radians(s.longitude) - radians(:longitude)) + " +
+           "sin(radians(:latitude)) * sin(radians(s.latitude))) <= :radius", 
+           nativeQuery = true)
     List<FoodPackage> findNearbyAvailablePackagesByCategory(@Param("latitude") BigDecimal latitude, 
                                                             @Param("longitude") BigDecimal longitude, 
                                                             @Param("radius") double radius,
